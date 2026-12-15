@@ -3,10 +3,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.*?>
 
-<!--
-  TMS Design System — AuditView
-  Read-only audit log with dense table, timestamp highlight, action badge styling.
--->
+
 <VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.tms.controller.AuditController"
       spacing="0"

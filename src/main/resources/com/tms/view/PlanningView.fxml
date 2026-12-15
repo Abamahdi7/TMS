@@ -3,10 +3,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.*?>
 
-<!--
-  TMS Design System — PlanningView
-  SplitPane: left = mission table with lifecycle action buttons, right = planning form.
--->
+
 <VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.tms.controller.PlanningController"
       spacing="0"

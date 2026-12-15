@@ -58,8 +58,6 @@ public class PlanningController {
             missionLegend.getChildren().add(label);
         }
         colState.setCellValueFactory(cell -> com.tms.util.UiLanguage.binding(cell.getValue().getState().getLabel()));
-
-        // Setup F8 Columns
         DateTimeFormatter timeFmt = DateTimeFormatter.ofPattern("dd/MM HH:mm");
         colArrival.setCellValueFactory(cell -> new javafx.beans.property.SimpleStringProperty(
                 cell.getValue().getActualArrival() != null ? cell.getValue().getActualArrival().format(timeFmt) : "—"
@@ -175,8 +173,6 @@ public class PlanningController {
             errorLabel.setText(com.tms.util.UiLanguage.text(error.getMessage()));
         }
     }
-
-    // --- F7/F8 Lifecycle Actions ---
 
     @FXML
     private void handleStart() {

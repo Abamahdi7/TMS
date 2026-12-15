@@ -22,8 +22,6 @@ public class RequestController {
     @FXML private ComboBox<Client> clientCombo;
     @FXML private ComboBox<RequestType> typeCombo;
     @FXML private Label errorLabel;
-
-    // F4 Fields
     @FXML private TextField loadDescField, quantityField, weightField;
 
     @FXML private Label requestTitle;
@@ -41,8 +39,6 @@ public class RequestController {
         colClient.setCellValueFactory(cell -> new javafx.beans.property.SimpleStringProperty(cell.getValue().getClient().getName()));
         colType.setCellValueFactory(cell -> new javafx.beans.property.SimpleStringProperty(cell.getValue().getType().getLabel()));
         colState.setCellValueFactory(cell -> new javafx.beans.property.SimpleStringProperty(cell.getValue().getState().getLabel()));
-
-        // F4: Display calculated weight or "Inconnu" (never 0)
         colWeight.setCellValueFactory(cell -> new javafx.beans.property.SimpleStringProperty(
                 cell.getValue().getTotalWeight() != null ? cell.getValue().getTotalWeight() + " kg" : "Inconnu"
         ));
@@ -119,8 +115,6 @@ public class RequestController {
         r.setId(editingId);
         r.setClient(selectedClient);
         r.setType(selectedType);
-
-        // F4: Map new fields
         try {
             r.setLoadDescription(loadDescField.getText().trim());
             if (!quantityField.getText().isBlank()) r.setQuantity(Integer.parseInt(quantityField.getText().trim()));

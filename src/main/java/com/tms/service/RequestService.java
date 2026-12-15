@@ -17,7 +17,7 @@ public class RequestService {
     public RequestService(RequestDAO dao) { this.dao = dao; }
 
     public void createRequest(Request r) throws Exception {
-        Session.requireRole(Role.ADMIN); // or COMMERCIAL
+        Session.requireRole(Role.ADMIN);
         validateDraft(r);
         r.setState(RequestState.DRAFT);
         dao.insert(r);
@@ -63,7 +63,7 @@ public class RequestService {
     }
 
     public void cancelRequest(Request r) throws Exception {
-        Session.requireRole(Role.ADMIN); // or COMMERCIAL
+        Session.requireRole(Role.ADMIN);
         if (r.getState() != RequestState.DRAFT && r.getState() != RequestState.VALIDATED) {
             throw new Exception("Seule une demande en brouillon ou validée peut être annulée.");
         }

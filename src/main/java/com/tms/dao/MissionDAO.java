@@ -167,8 +167,6 @@ public class MissionDAO {
                 if (start != null) m.setPlannedStart(start.toLocalDateTime());
                 Timestamp end = rs.getTimestamp("planned_end");
                 if (end != null) m.setPlannedEnd(end.toLocalDateTime());
-
-                // Fetch the new F8 Times
                 Timestamp arr = rs.getTimestamp("actual_arrival");
                 if (arr != null) m.setActualArrival(arr.toLocalDateTime());
                 Timestamp stTime = rs.getTimestamp("actual_start");
@@ -185,8 +183,6 @@ public class MissionDAO {
                 v.setId(rs.getInt("v_id"));
                 v.setPlate(rs.getString("v_plate"));
                 m.setVehicle(v);
-
-                // Fixed the ambiguous Driver reference here
                 com.tms.model.Driver d = new com.tms.model.Driver();
                 d.setId(rs.getInt("d_id"));
                 d.setFullName(rs.getString("d_name"));

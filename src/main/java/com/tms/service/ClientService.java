@@ -13,7 +13,7 @@ public class ClientService {
     private final ClientDAO dao = new ClientDAO();
 
     public void createClient(Client c) throws Exception {
-        Session.requireRole(Role.ADMIN); // Or Role.COMMERCIAL if allowed
+        Session.requireRole(Role.ADMIN);
         validateIdentity(c);
         dao.insert(c);
         AuditService.log("CREATE_CLIENT", "Client", c.getId(), null, null);

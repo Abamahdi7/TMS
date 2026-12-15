@@ -34,7 +34,7 @@
             <Label text="Type de demande :"/>
             <ComboBox fx:id="typeCombo" maxWidth="Infinity"/>
 
-            <!-- F4 Fields -->
+
             <Label text="Description de la charge :"/>
             <TextField fx:id="loadDescField" promptText="ex: Palettes de briques"/>
             <HBox spacing="5">

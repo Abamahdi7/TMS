@@ -3,10 +3,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.*?>
 
-<!--
-  TMS Design System — FinanceView
-  TabPane: Payments tab with confirm/reject actions, Expenses tab with form.
--->
+
 <VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.tms.controller.FinanceController"
       spacing="0"

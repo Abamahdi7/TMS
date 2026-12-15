@@ -45,7 +45,5 @@ public class LoginController {
 
     @FXML
     private void initialize() {
-        // Wire the button programmatically since FXML action wiring is via #onLogin
-        // (we rely on fx:controller auto-binding: use onAction="#onLogin" in FXML instead)
     }
 }

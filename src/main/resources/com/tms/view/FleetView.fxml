@@ -3,10 +3,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.*?>
 
-<!--
-  TMS Design System — FleetView
-  TabPane with Vehicles and Drivers sub-views, each with styled table + form panel.
--->
+
 <VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.tms.controller.FleetController"
       spacing="0"

@@ -3,10 +3,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.*?>
 
-<!--
-  TMS Design System — LoginView
-  Palette: #1A2340 (navy), #2563EB (accent blue), #F8FAFC (bg), #64748B (muted), #EF4444 (error)
--->
+
 <VBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.tms.controller.LoginController"

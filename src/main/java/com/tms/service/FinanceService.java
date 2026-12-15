@@ -31,7 +31,7 @@ public class FinanceService {
         }
         financeDAO.updatePaymentState(p.getId(), p.getState(), PaymentState.CONFIRMED);
 
-        AuditService.log("PAYMENT_CONFIRM", "Payment", p.getId(), p.getState().name(), PaymentState.CONFIRMED.name()); // logs
+        AuditService.log("PAYMENT_CONFIRM", "Payment", p.getId(), p.getState().name(), PaymentState.CONFIRMED.name());
     }
 
     public void rejectPayment(Payment p) throws Exception {
@@ -41,7 +41,7 @@ public class FinanceService {
         }
         financeDAO.updatePaymentState(p.getId(), p.getState(), PaymentState.REJECTED);
 
-        AuditService.log("PAYMENT_REJECT", "Payment", p.getId(), p.getState().name(), PaymentState.REJECTED.name()); // logs
+        AuditService.log("PAYMENT_REJECT", "Payment", p.getId(), p.getState().name(), PaymentState.REJECTED.name());
     }
 
     public void addExpense(Mission mission, String category, BigDecimal amount, java.time.LocalDate date, String ref) throws Exception {

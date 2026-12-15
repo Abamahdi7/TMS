@@ -104,7 +104,7 @@ public class PlanningService {
         if (m.getState() != MissionState.PLANNED) throw new Exception("La mission doit être Planifiée.");
         missionDAO.updateProgress(m.getId(), m.getState(), MissionState.IN_PROGRESS, m.getActualArrival(), m.getActualStart(), m.getActualEnd());
 
-        AuditService.log("MISSION_STATE_CHANGE", "Mission", m.getId(), m.getState().name(), MissionState.IN_PROGRESS.name()); // logs
+        AuditService.log("MISSION_STATE_CHANGE", "Mission", m.getId(), m.getState().name(), MissionState.IN_PROGRESS.name());
     }
 
     public void markArrived(Mission m) throws Exception {
@@ -112,7 +112,7 @@ public class PlanningService {
         if (m.getState() != MissionState.IN_PROGRESS) throw new Exception("La mission doit être En cours.");
         missionDAO.updateProgress(m.getId(), m.getState(), MissionState.ARRIVED, java.time.LocalDateTime.now(), m.getActualStart(), m.getActualEnd());
 
-        AuditService.log("MISSION_STATE_CHANGE", "Mission", m.getId(), m.getState().name(), MissionState.ARRIVED.name()); // logs
+        AuditService.log("MISSION_STATE_CHANGE", "Mission", m.getId(), m.getState().name(), MissionState.ARRIVED.name());
     }
 
     public void waitAtDestination(Mission mission) throws Exception {
@@ -139,7 +139,7 @@ public class PlanningService {
             throw new Exception("La mission doit être Arrivée ou En attente.");
         missionDAO.updateProgress(m.getId(), m.getState(), MissionState.UNLOADING, m.getActualArrival(), java.time.LocalDateTime.now(), m.getActualEnd());
 
-        AuditService.log("MISSION_STATE_CHANGE", "Mission", m.getId(), m.getState().name(), MissionState.UNLOADING.name()); // logs
+        AuditService.log("MISSION_STATE_CHANGE", "Mission", m.getId(), m.getState().name(), MissionState.UNLOADING.name());
     }
 
     public void markDone(Mission m) throws Exception {
@@ -147,6 +147,6 @@ public class PlanningService {
         if (m.getState() != MissionState.UNLOADING) throw new Exception("La mission doit être En déchargement.");
         missionDAO.updateProgress(m.getId(), m.getState(), MissionState.DONE, m.getActualArrival(), m.getActualStart(), java.time.LocalDateTime.now());
 
-        AuditService.log("MISSION_STATE_CHANGE", "Mission", m.getId(), m.getState().name(), MissionState.DONE.name()); // logs
+        AuditService.log("MISSION_STATE_CHANGE", "Mission", m.getId(), m.getState().name(), MissionState.DONE.name());
     }
 }
