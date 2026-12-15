@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<!--
+  TMS Design System — SearchView
+  Global search bar + full-width result table with matching column widths.
+-->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.tms.controller.SearchController"
+      spacing="0"
+      style="-fx-background-color: #F0F4F8;
+             -fx-font-family: 'Segoe UI', Arial, sans-serif;">
+
+    <!-- Page Header -->
+    <HBox alignment="CENTER_LEFT"
+          style="-fx-background-color: #FFFFFF;
+                 -fx-border-color: #E2E8F0;
+                 -fx-border-width: 0 0 1 0;
+                 -fx-padding: 20 24 20 24;">
+        <VBox spacing="3">
+            <Label text="Recherche Globale"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold;
+                          -fx-text-fill: #1A2340;
+                          -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+            <Label text="Consultation et filtrage de toutes les demandes"
+                   style="-fx-font-size: 13px; -fx-text-fill: #64748B;
+                          -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+        </VBox>
+    </HBox>
+
+    <!-- Search Bar Card -->
+    <VBox style="-fx-padding: 20 20 0 20;">
+        <HBox spacing="10" alignment="CENTER_LEFT"
+              style="-fx-background-color: #FFFFFF;
+                     -fx-background-radius: 8;
+                     -fx-border-color: #E2E8F0;
+                     -fx-border-radius: 8;
+                     -fx-border-width: 1;
+                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 8, 0, 0, 2);
+                     -fx-padding: 16 20 16 20;">
+
+            <TextField fx:id="searchField"
+                       promptText="🔍  Rechercher par client, ID, description…"
+                       onAction="#handleSearch"
+                       HBox.hgrow="ALWAYS"
+                       style="-fx-background-color: #F8FAFC;
+                              -fx-border-color: #CBD5E1;
+                              -fx-border-radius: 6; -fx-background-radius: 6;
+                              -fx-border-width: 1.5;
+                              -fx-padding: 10 14 10 14;
+                              -fx-font-size: 13px;
+                              -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+
+            <Button text="Rechercher" onAction="#handleSearch"
+                    style="-fx-background-color: #2563EB;
+                           -fx-text-fill: #FFFFFF;
+                           -fx-font-size: 13px; -fx-font-weight: bold;
+                           -fx-background-radius: 6;
+                           -fx-cursor: hand;
+                           -fx-padding: 10 20 10 20;
+                           -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+
+            <Button text="Tout afficher" onAction="#handleReset"
+                    style="-fx-background-color: #FFFFFF;
+                           -fx-text-fill: #374151;
+                           -fx-border-color: #CBD5E1;
+                           -fx-border-radius: 6; -fx-background-radius: 6;
+                           -fx-border-width: 1.5;
+                           -fx-font-size: 13px;
+                           -fx-cursor: hand;
+                           -fx-padding: 10 16 10 16;
+                           -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+        </HBox>
+
+        <HBox spacing="10" alignment="CENTER_LEFT"
+              style="-fx-background-color: #FFFFFF; -fx-background-radius: 8;
+                     -fx-border-color: #E2E8F0; -fx-border-radius: 8;
+                     -fx-border-width: 1; -fx-padding: 12 16 12 16;">
+            <ComboBox fx:id="typeFilter" promptText="Tous les types" prefWidth="190"/>
+            <ComboBox fx:id="stateFilter" promptText="Tous les états" prefWidth="155"/>
+            <DatePicker fx:id="createdFromPicker" promptText="Créée à partir du" prefWidth="175"/>
+            <DatePicker fx:id="createdToPicker" promptText="Créée jusqu'au" prefWidth="175"/>
+        </HBox>
+    </VBox>
+
+    <!-- Results Table Card -->
+    <VBox VBox.vgrow="ALWAYS"
+          style="-fx-padding: 16 20 20 20;">
+        <VBox VBox.vgrow="ALWAYS"
+              style="-fx-background-color: #FFFFFF;
+                     -fx-background-radius: 8;
+                     -fx-border-color: #E2E8F0;
+                     -fx-border-radius: 8;
+                     -fx-border-width: 1;
+                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 8, 0, 0, 2);">
+
+            <HBox alignment="CENTER_LEFT"
+                  style="-fx-padding: 14 18 14 18;
+                         -fx-border-color: #F1F5F9;
+                         -fx-border-width: 0 0 1 0;">
+                <Label text="Résultats"
+                       style="-fx-font-size: 13px; -fx-font-weight: bold;
+                              -fx-text-fill: #374151;
+                              -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Exporter Excel" onAction="#exportSearch"/>
+            <Label fx:id="feedbackLabel"
+                       style="-fx-font-size: 12px; -fx-text-fill: #64748B;
+                              -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+            </HBox>
+
+            <TableView fx:id="searchTable" VBox.vgrow="ALWAYS"
+                       style="-fx-background-color: transparent;
+                              -fx-border-color: transparent;
+                              -fx-table-cell-border-color: #F1F5F9;">
+                <columns>
+                    <TableColumn fx:id="colId"     text="ID Demande"     prefWidth="90"/>
+                    <TableColumn fx:id="colClient" text="Client"         prefWidth="175"/>
+                    <TableColumn fx:id="colType"   text="Type"           prefWidth="150"/>
+                    <TableColumn fx:id="colState"  text="État"           prefWidth="120"/>
+                    <TableColumn fx:id="colWeight" text="Poids Total"    prefWidth="115"/>
+                    <TableColumn fx:id="colDate"   text="Date de création" prefWidth="165"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </VBox>
+</VBox>

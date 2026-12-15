@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<!--
+  TMS Design System — FleetView
+  TabPane with Vehicles and Drivers sub-views, each with styled table + form panel.
+-->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.tms.controller.FleetController"
+      spacing="0"
+      style="-fx-background-color: #F0F4F8;
+             -fx-font-family: 'Segoe UI', Arial, sans-serif;">
+
+    <!-- Page Header -->
+    <HBox alignment="CENTER_LEFT" spacing="12"
+          style="-fx-background-color: #FFFFFF;
+                 -fx-border-color: #E2E8F0;
+                 -fx-border-width: 0 0 1 0;
+                 -fx-padding: 20 24 20 24;">
+        <VBox spacing="3">
+            <Label text="Gestion de la Flotte"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold;
+                          -fx-text-fill: #1A2340;
+                          -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+            <Label text="Véhicules et chauffeurs assignés à vos opérations"
+                   style="-fx-font-size: 13px; -fx-text-fill: #64748B;
+                          -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+        </VBox>
+    </HBox>
+
+    <!-- Tab Pane inside padded area -->
+    <VBox VBox.vgrow="ALWAYS"
+          style="-fx-padding: 20 20 20 20;">
+        <TabPane styleClass="secondary-tabs" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS"
+                 style="-fx-background-color: #FFFFFF;
+                        -fx-background-radius: 8;
+                        -fx-border-color: #E2E8F0;
+                        -fx-border-radius: 8;
+                        -fx-border-width: 1;
+                        -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 8, 0, 0, 2);
+                        -fx-tab-min-height: 38; -fx-tab-max-height: 38;
+                        -fx-font-size: 13px; -fx-font-family: 'Segoe UI', Arial, sans-serif;">
+
+            <!-- ─── Vehicles Tab ─── -->
+            <Tab text="Véhicules">
+                <SplitPane dividerPositions="0.73"
+                           style="-fx-background-color: transparent; -fx-border-color: transparent;">
+
+                    <!-- Vehicle Table -->
+                    <VBox style="-fx-background-color: #FFFFFF; -fx-padding: 0;">
+                        <HBox alignment="CENTER_LEFT"
+                              style="-fx-padding: 14 18 14 18;
+                                     -fx-border-color: #F1F5F9;
+                                     -fx-border-width: 0 0 1 0;">
+                            <Label text="Parc de véhicules"
+                                   style="-fx-font-size: 13px; -fx-font-weight: bold;
+                                          -fx-text-fill: #374151;
+                                          -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                        </HBox>
+                        <ComboBox fx:id="vehicleSort" promptText="Trier les véhicules"/>
+                        <TableView fx:id="vehicleTable" VBox.vgrow="ALWAYS"
+                                   style="-fx-background-color: transparent;
+                                          -fx-border-color: transparent;
+                                          -fx-table-cell-border-color: #F1F5F9;">
+                            <columns>
+                                <TableColumn fx:id="colPlate"  text="Immatriculation" prefWidth="130"/>
+                                <TableColumn fx:id="colVType"  text="Type"            prefWidth="110"/>
+                                <TableColumn fx:id="colModel" text="Modèle" prefWidth="120"/>
+                                <TableColumn fx:id="colCondition" text="État du véhicule" prefWidth="125"/>
+                                <TableColumn fx:id="colPurchase" text="Achat" prefWidth="95"/>
+                                <TableColumn fx:id="colPurchaseDate" text="Date d’achat" prefWidth="115"/>
+                                <TableColumn fx:id="colCapKg"  text="Capacité (kg)"   prefWidth="110"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+
+                    <!-- Vehicle Form -->
+                    <VBox spacing="8"
+                          style="-fx-background-color: #F8FAFC;
+                                 -fx-padding: 24 24 24 24;">
+                        <Label fx:id="vehicleTitle" text="Enregistrer un véhicule"
+                               style="-fx-font-size: 15px; -fx-font-weight: bold;
+                                      -fx-text-fill: #1A2340;
+                                      -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+
+                        <VBox spacing="5">
+                            <Label text="Immatriculation"
+                                   style="-fx-font-size: 12px; -fx-font-weight: bold;
+                                          -fx-text-fill: #374151;
+                                          -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                            <TextField fx:id="plateField" promptText="ex: 123-A-45"
+                                       style="-fx-background-color: #FFFFFF;
+                                              -fx-border-color: #CBD5E1;
+                                              -fx-border-radius: 6; -fx-background-radius: 6;
+                                              -fx-border-width: 1.5;
+                                              -fx-padding: 9 12 9 12;
+                                              -fx-font-size: 13px;
+                                              -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                        </VBox>
+
+                        <VBox spacing="5">
+                            <Label text="Type de véhicule"
+                                   style="-fx-font-size: 12px; -fx-font-weight: bold;
+                                          -fx-text-fill: #374151;
+                                          -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                            <TextField fx:id="vTypeField" promptText="ex: Camion, Fourgon"
+                                       style="-fx-background-color: #FFFFFF;
+                                              -fx-border-color: #CBD5E1;
+                                              -fx-border-radius: 6; -fx-background-radius: 6;
+                                              -fx-border-width: 1.5;
+                                              -fx-padding: 9 12 9 12;
+                                              -fx-font-size: 13px;
+                                              -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                        </VBox>
+
+                        <VBox spacing="5">
+                            <Label text="Capacité (kg)"
+                                   style="-fx-font-size: 12px; -fx-font-weight: bold;
+                                          -fx-text-fill: #374151;
+                                          -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                            <TextField fx:id="capKgField" promptText="ex: 2000"
+                                       style="-fx-background-color: #FFFFFF;
+                                              -fx-border-color: #CBD5E1;
+                                              -fx-border-radius: 6; -fx-background-radius: 6;
+                                              -fx-border-width: 1.5;
+                                              -fx-padding: 9 12 9 12;
+                                              -fx-font-size: 13px;
+                                              -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                        </VBox>
+
+                        <TextField fx:id="modelField" promptText="Modèle"/>
+                        <ComboBox fx:id="conditionField" promptText="État du véhicule" maxWidth="Infinity"/>
+                        <ComboBox fx:id="purchaseField" promptText="Neuf ou occasion" maxWidth="Infinity"/>
+                        <DatePicker fx:id="purchaseDate" promptText="Date d’achat" maxWidth="Infinity" editable="false"/>
+                        <Button text="Enregistrer le véhicule" fx:id="vehicleSave" onAction="#handleSaveVehicle" maxWidth="Infinity"
+                                style="-fx-background-color: #2563EB;
+                                       -fx-text-fill: #FFFFFF;
+                                       -fx-font-size: 13px; -fx-font-weight: bold;
+                                       -fx-background-radius: 7;
+                                       -fx-cursor: hand;
+                                       -fx-padding: 11 0 11 0;
+                                       -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+
+                        <HBox spacing="8">
+                            <Button text="Modifier" onAction="#editVehicle"/>
+                            <Button text="Supprimer" onAction="#deleteVehicle" styleClass="danger-action"/>
+                        </HBox>
+                        <Button text="Exporter Excel" onAction="#exportVehicles"/>
+            <Label fx:id="vErrorLabel" wrapText="true" visible="false"
+                               style="-fx-text-fill: #DC2626;
+                                      -fx-font-size: 12px;
+                                      -fx-background-color: #FEF2F2;
+                                      -fx-background-radius: 5;
+                                      -fx-border-color: #FECACA;
+                                      -fx-border-radius: 5;
+                                      -fx-border-width: 1;
+                                      -fx-padding: 7 12 7 12;
+                                      -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                    </VBox>
+                </SplitPane>
+            </Tab>
+
+            <!-- ─── Drivers Tab ─── -->
+            <Tab text="Chauffeurs">
+                <SplitPane dividerPositions="0.73"
+                           style="-fx-background-color: transparent; -fx-border-color: transparent;">
+
+                    <!-- Driver Table -->
+                    <VBox style="-fx-background-color: #FFFFFF; -fx-padding: 0;">
+                        <HBox alignment="CENTER_LEFT"
+                              style="-fx-padding: 14 18 14 18;
+                                     -fx-border-color: #F1F5F9;
+                                     -fx-border-width: 0 0 1 0;">
+                            <Label text="Liste des chauffeurs"
+                                   style="-fx-font-size: 13px; -fx-font-weight: bold;
+                                          -fx-text-fill: #374151;
+                                          -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                        </HBox>
+                        <ComboBox fx:id="driverSort" promptText="Trier les chauffeurs"/>
+                        <TableView fx:id="driverTable" VBox.vgrow="ALWAYS"
+                                   style="-fx-background-color: transparent;
+                                          -fx-border-color: transparent;
+                                          -fx-table-cell-border-color: #F1F5F9;">
+                            <columns>
+                                <TableColumn fx:id="colDName"      text="Nom Complet"      prefWidth="160"/>
+                                <TableColumn fx:id="colDPhone"     text="Téléphone"         prefWidth="110"/>
+                                <TableColumn fx:id="colAssignment" text="Véhicule affecté" prefWidth="140"/>
+                                <TableColumn fx:id="colLicense"    text="Permis"            prefWidth="110"/>
+                                <TableColumn fx:id="colValidUntil" text="Valide jusqu'au"   prefWidth="120"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+
+                    <!-- Driver Form -->
+                    <VBox spacing="8"
+                          style="-fx-background-color: #F8FAFC;
+                                 -fx-padding: 24 24 24 24;">
+                        <Label fx:id="driverTitle" text="Enregistrer un chauffeur"
+                               style="-fx-font-size: 15px; -fx-font-weight: bold;
+                                      -fx-text-fill: #1A2340;
+                                      -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+
+                        <VBox spacing="5">
+                            <Label text="Nom complet"
+                                   style="-fx-font-size: 12px; -fx-font-weight: bold;
+                                          -fx-text-fill: #374151;
+                                          -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                            <TextField fx:id="dNameField" promptText="Prénom Nom"
+                                       style="-fx-background-color: #FFFFFF;
+                                              -fx-border-color: #CBD5E1;
+                                              -fx-border-radius: 6; -fx-background-radius: 6;
+                                              -fx-border-width: 1.5;
+                                              -fx-padding: 9 12 9 12;
+                                              -fx-font-size: 13px;
+                                              -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                        </VBox>
+
+                        <VBox spacing="5">
+                            <Label text="Téléphone"
+                                   style="-fx-font-size: 12px; -fx-font-weight: bold;
+                                          -fx-text-fill: #374151;
+                                          -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                            <TextField fx:id="dPhoneField" promptText="+33 6 00 00 00 00"
+                                       style="-fx-background-color: #FFFFFF;
+                                              -fx-border-color: #CBD5E1;
+                                              -fx-border-radius: 6; -fx-background-radius: 6;
+                                              -fx-border-width: 1.5;
+                                              -fx-padding: 9 12 9 12;
+                                              -fx-font-size: 13px;
+                                              -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                        </VBox>
+
+                        <VBox spacing="5">
+                            <Label text="N° de permis"
+                                   style="-fx-font-size: 12px; -fx-font-weight: bold;
+                                          -fx-text-fill: #374151;
+                                          -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                            <TextField fx:id="licenseField" promptText="N° de permis de conduire"
+                                       style="-fx-background-color: #FFFFFF;
+                                              -fx-border-color: #CBD5E1;
+                                              -fx-border-radius: 6; -fx-background-radius: 6;
+                                              -fx-border-width: 1.5;
+                                              -fx-padding: 9 12 9 12;
+                                              -fx-font-size: 13px;
+                                              -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                        </VBox>
+
+                        <VBox spacing="5">
+                            <Label text="Validité du permis"
+                                   style="-fx-font-size: 12px; -fx-font-weight: bold;
+                                          -fx-text-fill: #374151;
+                                          -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                            <DatePicker fx:id="validUntilPicker" promptText="Valide jusqu'au"
+                                        maxWidth="Infinity"
+                                        style="-fx-background-color: #FFFFFF;
+                                               -fx-border-color: #CBD5E1;
+                                               -fx-border-radius: 6; -fx-background-radius: 6;
+                                               -fx-border-width: 1.5;
+                                               -fx-font-size: 13px;
+                                               -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                        </VBox>
+
+                        <Button text="Enregistrer le chauffeur" fx:id="driverSave" onAction="#handleSaveDriver" maxWidth="Infinity"
+                                style="-fx-background-color: #2563EB;
+                                       -fx-text-fill: #FFFFFF;
+                                       -fx-font-size: 13px; -fx-font-weight: bold;
+                                       -fx-background-radius: 7;
+                                       -fx-cursor: hand;
+                                       -fx-padding: 11 0 11 0;
+                                       -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+
+                        <Label text="Affectation au chauffeur sélectionné"/>
+                        <ComboBox fx:id="assignedVehicle" promptText="Choisir un véhicule" maxWidth="Infinity"/>
+                        <HBox spacing="8">
+                            <Button text="Affecter" onAction="#assignVehicle"/>
+                            <Button text="Retirer l’affectation" onAction="#removeAssignment"/>
+                        </HBox>
+                        <HBox spacing="8">
+                            <Button text="Modifier" onAction="#editDriver"/>
+                            <Button text="Supprimer" onAction="#deleteDriver" styleClass="danger-action"/>
+                        </HBox>
+                        <Button text="Exporter Excel" onAction="#exportDrivers"/>
+            <Label fx:id="dErrorLabel" wrapText="true" visible="false"
+                               style="-fx-text-fill: #DC2626;
+                                      -fx-font-size: 12px;
+                                      -fx-background-color: #FEF2F2;
+                                      -fx-background-radius: 5;
+                                      -fx-border-color: #FECACA;
+                                      -fx-border-radius: 5;
+                                      -fx-border-width: 1;
+                                      -fx-padding: 7 12 7 12;
+                                      -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                    </VBox>
+                </SplitPane>
+            </Tab>
+        </TabPane>
+    </VBox>
+</VBox>

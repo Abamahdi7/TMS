@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<!--
+  TMS Design System — FinanceView
+  TabPane: Payments tab with confirm/reject actions, Expenses tab with form.
+-->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.tms.controller.FinanceController"
+      spacing="0"
+      style="-fx-background-color: #F0F4F8;
+             -fx-font-family: 'Segoe UI', Arial, sans-serif;">
+
+    <!-- Page Header -->
+    <HBox alignment="CENTER_LEFT"
+          style="-fx-background-color: #FFFFFF;
+                 -fx-border-color: #E2E8F0;
+                 -fx-border-width: 0 0 1 0;
+                 -fx-padding: 20 24 20 24;">
+        <VBox spacing="3">
+            <Label text="Suivi Financier"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold;
+                          -fx-text-fill: #1A2340;
+                          -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+            <Label text="Paiements clients et dépenses opérationnelles"
+                   style="-fx-font-size: 13px; -fx-text-fill: #64748B;
+                          -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+        </VBox>
+    </HBox>
+
+    <!-- Tab Content -->
+    <VBox VBox.vgrow="ALWAYS"
+          style="-fx-padding: 20 20 20 20;">
+        <TabPane styleClass="secondary-tabs" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS"
+                 style="-fx-background-color: #FFFFFF;
+                        -fx-background-radius: 8;
+                        -fx-border-color: #E2E8F0;
+                        -fx-border-radius: 8;
+                        -fx-border-width: 1;
+                        -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 8, 0, 0, 2);
+                        -fx-tab-min-height: 38; -fx-tab-max-height: 38;
+                        -fx-font-size: 13px; -fx-font-family: 'Segoe UI', Arial, sans-serif;">
+
+            <!-- ─── Payments Tab ─── -->
+            <Tab text="Paiements">
+                <SplitPane dividerPositions="0.73"
+                           style="-fx-background-color: transparent; -fx-border-color: transparent;">
+
+                    <!-- Payments Table -->
+                    <VBox style="-fx-background-color: #FFFFFF; -fx-padding: 0;">
+                        <HBox alignment="CENTER_LEFT"
+                              style="-fx-padding: 14 18 14 18;
+                                     -fx-border-color: #F1F5F9;
+                                     -fx-border-width: 0 0 1 0;">
+                            <Label text="Paiements en attente"
+                                   style="-fx-font-size: 13px; -fx-font-weight: bold;
+                                          -fx-text-fill: #374151;
+                                          -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                        </HBox>
+                        <TableView fx:id="paymentTable" VBox.vgrow="ALWAYS"
+                                   style="-fx-background-color: transparent;
+                                          -fx-border-color: transparent;
+                                          -fx-table-cell-border-color: #F1F5F9;">
+                            <columns>
+                                <TableColumn fx:id="colPayId"     text="ID"          prefWidth="45"/>
+                                <TableColumn fx:id="colPayReq"    text="Demande ID"  prefWidth="90"/>
+                                <TableColumn fx:id="colPayClient" text="Client"      prefWidth="160"/>
+                                <TableColumn fx:id="colPayAmount" text="Montant (MAD)"     prefWidth="110"/>
+                                <TableColumn fx:id="colPayState"  text="État"        prefWidth="110"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+
+                    <!-- Payment Actions Panel -->
+                    <VBox spacing="16"
+                          style="-fx-background-color: #F8FAFC;
+                                 -fx-padding: 24 24 24 24;">
+                        <Label text="Gérer un paiement"
+                               style="-fx-font-size: 15px; -fx-font-weight: bold;
+                                      -fx-text-fill: #1A2340;
+                                      -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+
+                        <Label text="Sélectionnez un paiement dans la table puis choisissez une action."
+                               wrapText="true"
+                               style="-fx-font-size: 12px; -fx-text-fill: #64748B;
+                                      -fx-background-color: #EFF6FF;
+                                      -fx-background-radius: 6;
+                                      -fx-border-color: #BFDBFE;
+                                      -fx-border-radius: 6;
+                                      -fx-border-width: 1;
+                                      -fx-padding: 10 14 10 14;
+                                      -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+
+                        <Separator style="-fx-background-color: #E2E8F0;"/>
+
+                        <Button text="✔  Confirmer l'encaissement" onAction="#handleConfirm" maxWidth="Infinity"
+                                style="-fx-background-color: #16A34A;
+                                       -fx-text-fill: #FFFFFF;
+                                       -fx-font-size: 13px; -fx-font-weight: bold;
+                                       -fx-background-radius: 7;
+                                       -fx-cursor: hand;
+                                       -fx-padding: 12 0 12 0;
+                                       -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+
+                        <Button text="✕  Rejeter le paiement" onAction="#handleReject" maxWidth="Infinity"
+                                style="-fx-background-color: #FFFFFF;
+                                       -fx-text-fill: #DC2626;
+                                       -fx-border-color: #FECACA;
+                                       -fx-border-radius: 7; -fx-background-radius: 7;
+                                       -fx-border-width: 1.5;
+                                       -fx-font-size: 13px; -fx-font-weight: bold;
+                                       -fx-cursor: hand;
+                                       -fx-padding: 11 0 11 0;
+                                       -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+
+                        <HBox spacing="8">
+                            <Button text="Modifier" onAction="#editPayment"/>
+                            <Button text="Supprimer" onAction="#deletePayment" styleClass="danger-action"/>
+                        </HBox>
+                        <Button text="Annoncer un paiement" onAction="#announcePayment"/>
+            <Button text="Exporter Excel" onAction="#exportPayments"/>
+            <Label fx:id="payErrorLabel" wrapText="true" visible="false"
+                               style="-fx-text-fill: #DC2626;
+                                      -fx-font-size: 12px;
+                                      -fx-background-color: #FEF2F2;
+                                      -fx-background-radius: 5;
+                                      -fx-border-color: #FECACA;
+                                      -fx-border-radius: 5;
+                                      -fx-border-width: 1;
+                                      -fx-padding: 7 12 7 12;
+                                      -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                    </VBox>
+                </SplitPane>
+            </Tab>
+
+            <!-- ─── Expenses Tab ─── -->
+            <Tab text="Dépenses">
+                <SplitPane dividerPositions="0.73"
+                           style="-fx-background-color: transparent; -fx-border-color: transparent;">
+
+                    <!-- Expenses Table -->
+                    <VBox style="-fx-background-color: #FFFFFF; -fx-padding: 0;">
+                        <HBox alignment="CENTER_LEFT"
+                              style="-fx-padding: 14 18 14 18;
+                                     -fx-border-color: #F1F5F9;
+                                     -fx-border-width: 0 0 1 0;">
+                            <Label text="Dépenses enregistrées"
+                                   style="-fx-font-size: 13px; -fx-font-weight: bold;
+                                          -fx-text-fill: #374151;
+                                          -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                        </HBox>
+                        <TableView fx:id="expenseTable" VBox.vgrow="ALWAYS"
+                                   style="-fx-background-color: transparent;
+                                          -fx-border-color: transparent;
+                                          -fx-table-cell-border-color: #F1F5F9;">
+                            <columns>
+                                <TableColumn fx:id="colExpId"      text="ID"         prefWidth="45"/>
+                                <TableColumn fx:id="colExpMission" text="Mission"    prefWidth="85"/>
+                                <TableColumn fx:id="colExpCat"     text="Catégorie"  prefWidth="130"/>
+                                <TableColumn fx:id="colExpAmount"  text="Montant (MAD)"    prefWidth="110"/>
+                                <TableColumn fx:id="colExpDate"    text="Date"       prefWidth="110"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+
+                    <!-- Expense Form -->
+                    <VBox spacing="14"
+                          style="-fx-background-color: #F8FAFC;
+                                 -fx-padding: 24 24 24 24;">
+                        <Label fx:id="expenseTitle" text="Nouvelle Dépense"
+                               style="-fx-font-size: 15px; -fx-font-weight: bold;
+                                      -fx-text-fill: #1A2340;
+                                      -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+
+                        <VBox spacing="5">
+                            <Label text="ID Mission"
+                                   style="-fx-font-size: 12px; -fx-font-weight: bold;
+                                          -fx-text-fill: #374151;
+                                          -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                            <TextField fx:id="expMissionField" promptText="ID de la mission"
+                                       style="-fx-background-color: #FFFFFF;
+                                              -fx-border-color: #CBD5E1;
+                                              -fx-border-radius: 6; -fx-background-radius: 6;
+                                              -fx-border-width: 1.5;
+                                              -fx-padding: 9 12 9 12;
+                                              -fx-font-size: 13px;
+                                              -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                        </VBox>
+
+                        <VBox spacing="5">
+                            <Label text="Catégorie"
+                                   style="-fx-font-size: 12px; -fx-font-weight: bold;
+                                          -fx-text-fill: #374151;
+                                          -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                            <TextField fx:id="expCatField" promptText="ex: Carburant, Péage"
+                                       style="-fx-background-color: #FFFFFF;
+                                              -fx-border-color: #CBD5E1;
+                                              -fx-border-radius: 6; -fx-background-radius: 6;
+                                              -fx-border-width: 1.5;
+                                              -fx-padding: 9 12 9 12;
+                                              -fx-font-size: 13px;
+                                              -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                        </VBox>
+
+                        <VBox spacing="5">
+                            <Label text="Montant (MAD)"
+                                   style="-fx-font-size: 12px; -fx-font-weight: bold;
+                                          -fx-text-fill: #374151;
+                                          -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                            <TextField fx:id="expAmountField" promptText="0.00"
+                                       style="-fx-background-color: #FFFFFF;
+                                              -fx-border-color: #CBD5E1;
+                                              -fx-border-radius: 6; -fx-background-radius: 6;
+                                              -fx-border-width: 1.5;
+                                              -fx-padding: 9 12 9 12;
+                                              -fx-font-size: 13px;
+                                              -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                        </VBox>
+
+                        <VBox spacing="5">
+                            <Label text="Date"
+                                   style="-fx-font-size: 12px; -fx-font-weight: bold;
+                                          -fx-text-fill: #374151;
+                                          -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                            <DatePicker fx:id="expDatePicker" maxWidth="Infinity"
+                                        style="-fx-background-color: #FFFFFF;
+                                               -fx-border-color: #CBD5E1;
+                                               -fx-border-radius: 6; -fx-background-radius: 6;
+                                               -fx-border-width: 1.5;
+                                               -fx-font-size: 13px;
+                                               -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                        </VBox>
+
+                        <VBox spacing="5">
+                            <Label text="Référence"
+                                   style="-fx-font-size: 12px; -fx-font-weight: bold;
+                                          -fx-text-fill: #374151;
+                                          -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                            <TextField fx:id="expRefField" promptText="Référence / N° facture"
+                                       style="-fx-background-color: #FFFFFF;
+                                              -fx-border-color: #CBD5E1;
+                                              -fx-border-radius: 6; -fx-background-radius: 6;
+                                              -fx-border-width: 1.5;
+                                              -fx-padding: 9 12 9 12;
+                                              -fx-font-size: 13px;
+                                              -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                        </VBox>
+
+                        <Button text="Ajouter la dépense" fx:id="expenseSave" onAction="#handleAddExpense" maxWidth="Infinity"
+                                style="-fx-background-color: #2563EB;
+                                       -fx-text-fill: #FFFFFF;
+                                       -fx-font-size: 13px; -fx-font-weight: bold;
+                                       -fx-background-radius: 7;
+                                       -fx-cursor: hand;
+                                       -fx-padding: 11 0 11 0;
+                                       -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+
+                        <HBox spacing="8">
+                            <Button text="Modifier" onAction="#editExpense"/>
+                            <Button text="Supprimer" onAction="#deleteExpense" styleClass="danger-action"/>
+                        </HBox>
+                        <Button text="Exporter Excel" onAction="#exportExpenses"/>
+            <Label fx:id="expErrorLabel" wrapText="true" visible="false"
+                               style="-fx-text-fill: #DC2626;
+                                      -fx-font-size: 12px;
+                                      -fx-background-color: #FEF2F2;
+                                      -fx-background-radius: 5;
+                                      -fx-border-color: #FECACA;
+                                      -fx-border-radius: 5;
+                                      -fx-border-width: 1;
+                                      -fx-padding: 7 12 7 12;
+                                      -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                    </VBox>
+                </SplitPane>
+            </Tab>
+        </TabPane>
+    </VBox>
+</VBox>

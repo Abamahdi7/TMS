@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<!--
+  TMS Design System — LoginView
+  Palette: #1A2340 (navy), #2563EB (accent blue), #F8FAFC (bg), #64748B (muted), #EF4444 (error)
+-->
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.tms.controller.LoginController"
+      alignment="CENTER" spacing="0"
+      style="-fx-background-color: #F0F4F8;">
+
+    <!-- Top brand bar -->
+    <HBox alignment="CENTER"
+          style="-fx-background-color: #1A2340; -fx-padding: 18 0 18 0; -fx-min-height: 70;">
+        <Label text="TMS Operations"
+               style="-fx-text-fill: #FFFFFF; -fx-font-size: 22px; -fx-font-weight: bold; -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+    </HBox>
+
+    <!-- Login Card -->
+    <VBox alignment="CENTER" VBox.vgrow="ALWAYS">
+        <VBox alignment="CENTER" spacing="22"
+              style="-fx-background-color: #FFFFFF;
+                     -fx-background-radius: 10;
+                     -fx-border-color: #E2E8F0;
+                     -fx-border-radius: 10;
+                     -fx-border-width: 1;
+                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 20, 0, 0, 4);
+                     -fx-padding: 48 52 48 52;
+                     -fx-min-width: 380; -fx-max-width: 420;">
+
+            <VBox alignment="CENTER" spacing="6">
+                <Label text="Connexion"
+                       style="-fx-font-size: 24px; -fx-font-weight: bold;
+                              -fx-text-fill: #1A2340;
+                              -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                <Label text="Accédez à votre espace de gestion"
+                       style="-fx-font-size: 13px; -fx-text-fill: #64748B;
+                              -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+            </VBox>
+
+            <VBox spacing="16" maxWidth="320">
+                <!-- Username -->
+                <VBox spacing="6">
+                    <Label text="Identifiant"
+                           style="-fx-font-size: 13px; -fx-font-weight: bold;
+                                  -fx-text-fill: #374151;
+                                  -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                    <TextField fx:id="usernameField" promptText="Votre identifiant"
+                               style="-fx-background-color: #F8FAFC;
+                                      -fx-border-color: #CBD5E1;
+                                      -fx-border-radius: 6; -fx-background-radius: 6;
+                                      -fx-border-width: 1.5;
+                                      -fx-padding: 10 14 10 14;
+                                      -fx-font-size: 14px;
+                                      -fx-font-family: 'Segoe UI', Arial, sans-serif;
+                                      -fx-pref-width: 320;"/>
+                </VBox>
+
+                <!-- Password -->
+                <VBox spacing="6">
+                    <Label text="Mot de passe"
+                           style="-fx-font-size: 13px; -fx-font-weight: bold;
+                                  -fx-text-fill: #374151;
+                                  -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                    <PasswordField fx:id="passwordField" promptText="Votre mot de passe"
+                                   style="-fx-background-color: #F8FAFC;
+                                          -fx-border-color: #CBD5E1;
+                                          -fx-border-radius: 6; -fx-background-radius: 6;
+                                          -fx-border-width: 1.5;
+                                          -fx-padding: 10 14 10 14;
+                                          -fx-font-size: 14px;
+                                          -fx-font-family: 'Segoe UI', Arial, sans-serif;
+                                          -fx-pref-width: 320;"/>
+                </VBox>
+            </VBox>
+
+            <!-- Error label — hidden until text is set by controller binding -->
+            <Label fx:id="errorLabel" wrapText="true" visible="false"
+                   style="-fx-text-fill: #DC2626;
+                          -fx-font-size: 12px;
+                          -fx-background-color: #FEF2F2;
+                          -fx-background-radius: 5;
+                          -fx-border-color: #FECACA;
+                          -fx-border-radius: 5;
+                          -fx-border-width: 1;
+                          -fx-padding: 8 12 8 12;
+                          -fx-min-width: 320; -fx-max-width: 320;
+                          -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+
+            <!-- Login button -->
+            <Button fx:id="loginButton" text="Se connecter" onAction="#onLogin"
+                    defaultButton="true"
+                    style="-fx-background-color: #2563EB;
+                           -fx-text-fill: #FFFFFF;
+                           -fx-font-size: 14px; -fx-font-weight: bold;
+                           -fx-background-radius: 7;
+                           -fx-cursor: hand;
+                           -fx-padding: 12 0 12 0;
+                           -fx-pref-width: 320;
+                           -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+        </VBox>
+    </VBox>
+
+    <!-- Footer -->
+    <HBox alignment="CENTER"
+          style="-fx-padding: 14 0 14 0; -fx-background-color: #F0F4F8;">
+        <Label text="TMS · Transport Management System"
+               style="-fx-font-size: 11px; -fx-text-fill: #94A3B8;
+                      -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+    </HBox>
+</VBox>

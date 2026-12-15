@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<!--
+  TMS Design System — AuditView
+  Read-only audit log with dense table, timestamp highlight, action badge styling.
+-->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.tms.controller.AuditController"
+      spacing="0"
+      style="-fx-background-color: #F0F4F8; -fx-font-family: 'Segoe UI', Arial, sans-serif;">
+
+    <!-- Page Header -->
+    <HBox alignment="CENTER_LEFT" spacing="12"
+          style="-fx-background-color: #FFFFFF;
+                 -fx-border-color: #E2E8F0;
+                 -fx-border-width: 0 0 1 0;
+                 -fx-padding: 20 24 20 24;">
+        <VBox spacing="3">
+            <Label text="Journal d'Audit"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold;
+                          -fx-text-fill: #1A2340;
+                          -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+            <Label text="Traçabilité complète des actions critiques du système"
+                   style="-fx-font-size: 13px; -fx-text-fill: #64748B;
+                          -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+        </VBox>
+    </HBox>
+
+    <!-- Content Area -->
+    <VBox spacing="16" VBox.vgrow="ALWAYS"
+          style="-fx-padding: 24 24 24 24;">
+
+        <!-- Table Card -->
+        <VBox VBox.vgrow="ALWAYS"
+              style="-fx-background-color: #FFFFFF;
+                     -fx-background-radius: 8;
+                     -fx-border-color: #E2E8F0;
+                     -fx-border-radius: 8;
+                     -fx-border-width: 1;
+                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 8, 0, 0, 2);
+                     -fx-padding: 0;">
+
+            <!-- Table toolbar -->
+            <HBox alignment="CENTER_LEFT" spacing="10"
+                  style="-fx-padding: 14 18 14 18;
+                         -fx-border-color: #F1F5F9;
+                         -fx-border-width: 0 0 1 0;">
+                <Label text="Entrées du journal"
+                       style="-fx-font-size: 13px; -fx-font-weight: bold;
+                              -fx-text-fill: #374151;
+                              -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Lecture seule"
+                       style="-fx-font-size: 11px; -fx-text-fill: #94A3B8;
+                              -fx-background-color: #F8FAFC;
+                              -fx-background-radius: 20;
+                              -fx-border-color: #E2E8F0;
+                              -fx-border-radius: 20;
+                              -fx-border-width: 1;
+                              -fx-padding: 4 10 4 10;
+                              -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+            </HBox>
+
+            <TextField fx:id="auditFilter" promptText="Filtrer le journal"/>
+            <Button text="Exporter Excel" onAction="#exportAudit"/>
+            <TableView fx:id="auditTable" VBox.vgrow="ALWAYS"
+                       style="-fx-background-color: transparent;
+                              -fx-border-color: transparent;
+                              -fx-table-cell-border-color: #F1F5F9;">
+                <columns>
+                    <TableColumn fx:id="colDate"   text="Date / Heure"       prefWidth="160"
+                                 style="-fx-font-weight: bold;"/>
+                    <TableColumn fx:id="colUser"   text="Utilisateur"        prefWidth="110"/>
+                    <TableColumn fx:id="colAction" text="Action"             prefWidth="150"/>
+                    <TableColumn fx:id="colEntity" text="Entité"             prefWidth="110"/>
+                    <TableColumn fx:id="colId"     text="ID"                 prefWidth="55"/>
+                    <TableColumn fx:id="colOld"    text="Ancienne Valeur"    prefWidth="170"/>
+                    <TableColumn fx:id="colNew"    text="Nouvelle Valeur"    prefWidth="170"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </VBox>
+</VBox>

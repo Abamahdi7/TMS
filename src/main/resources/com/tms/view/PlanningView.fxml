@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<!--
+  TMS Design System — PlanningView
+  SplitPane: left = mission table with lifecycle action buttons, right = planning form.
+-->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.tms.controller.PlanningController"
+      spacing="0"
+      style="-fx-background-color: #F0F4F8;
+             -fx-font-family: 'Segoe UI', Arial, sans-serif;">
+
+    <!-- Page Header -->
+    <HBox alignment="CENTER_LEFT"
+          style="-fx-background-color: #FFFFFF;
+                 -fx-border-color: #E2E8F0;
+                 -fx-border-width: 0 0 1 0;
+                 -fx-padding: 20 24 20 24;">
+        <VBox spacing="3">
+            <Label text="Planning et Affectation"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold;
+                          -fx-text-fill: #1A2340;
+                          -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+            <Label text="Planification des missions et suivi en temps réel"
+                   style="-fx-font-size: 13px; -fx-text-fill: #64748B;
+                          -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+        </VBox>
+    </HBox>
+
+    <!-- Main Split Area -->
+    <SplitPane dividerPositions="0.73" VBox.vgrow="ALWAYS"
+               style="-fx-background-color: #F0F4F8;
+                      -fx-border-color: transparent;
+                      -fx-padding: 20 20 20 20;">
+
+        <!-- ═══ Left: Mission Table + Action Bar ═══ -->
+        <VBox spacing="12">
+
+            <!-- Mission Table Card -->
+            <VBox VBox.vgrow="ALWAYS"
+                  style="-fx-background-color: #FFFFFF;
+                         -fx-background-radius: 8;
+                         -fx-border-color: #E2E8F0;
+                         -fx-border-radius: 8;
+                         -fx-border-width: 1;
+                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 8, 0, 0, 2);">
+
+                <HBox alignment="CENTER_LEFT"
+                      style="-fx-padding: 14 18 14 18;
+                             -fx-border-color: #F1F5F9;
+                             -fx-border-width: 0 0 1 0;">
+                    <Label text="Missions planifiées"
+                           style="-fx-font-size: 13px; -fx-font-weight: bold;
+                                  -fx-text-fill: #374151;
+                                  -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                </HBox>
+
+                <TableView fx:id="missionTable" VBox.vgrow="ALWAYS"
+                           style="-fx-background-color: transparent;
+                                  -fx-border-color: transparent;
+                                  -fx-table-cell-border-color: #F1F5F9;">
+                    <columns>
+                        <TableColumn fx:id="colId"      text="ID"            prefWidth="42"/>
+                        <TableColumn fx:id="colReqId"   text="Demande"       prefWidth="72"/>
+                        <TableColumn fx:id="colVehicle" text="Véhicule"      prefWidth="92"/>
+                        <TableColumn fx:id="colDriver"  text="Chauffeur"     prefWidth="115"/>
+                        <TableColumn fx:id="colStart"   text="Début prévu"   prefWidth="122"/>
+                        <TableColumn fx:id="colEnd"     text="Fin prévue"    prefWidth="122"/>
+                        <TableColumn fx:id="colState"   text="État"          prefWidth="105"/>
+                        <TableColumn fx:id="colArrival" text="Arrivée réelle" prefWidth="115"/>
+                        <TableColumn fx:id="colWait"    text="Attente (min)" prefWidth="85"/>
+                        <TableColumn fx:id="colUnload"  text="Décharg. (min)" prefWidth="92"/>
+                    </columns>
+                </TableView>
+                <FlowPane fx:id="missionLegend" hgap="7" vgap="6" styleClass="legend-panel"/>
+            </VBox>
+
+            <!-- Mission Lifecycle Action Bar -->
+            <FlowPane hgap="8" vgap="7" alignment="CENTER_LEFT"
+                  style="-fx-background-color: #FFFFFF;
+                         -fx-background-radius: 8;
+                         -fx-border-color: #E2E8F0;
+                         -fx-border-radius: 8;
+                         -fx-border-width: 1;
+                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.04), 6, 0, 0, 2);
+                         -fx-padding: 14 18 14 18;">
+                <Label text="Actions :"
+                       style="-fx-font-size: 12px; -fx-font-weight: bold;
+                              -fx-text-fill: #64748B;
+                              -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+
+                <Button text="Démarrer" onAction="#handleStart" styleClass="action-secondary"/>
+
+                <Button text="Marquer l’arrivée" onAction="#handleArrive" styleClass="action-secondary"/>
+
+                <Button text="Démarrer le déchargement" onAction="#handleUnload" styleClass="action-secondary"/>
+
+                <Button text="Mettre en attente" onAction="#handleWait" styleClass="action-secondary"/>
+                <Button text="Annuler la mission" onAction="#handleCancelMission" styleClass="danger-action"/>
+                <Button text="Terminer" onAction="#handleDone" styleClass="action-confirm"/>
+            </FlowPane>
+        </VBox>
+
+        <!-- ═══ Right: Planning Form ═══ -->
+        <VBox spacing="0">
+            <VBox spacing="16"
+                  style="-fx-background-color: #FFFFFF;
+                         -fx-background-radius: 8;
+                         -fx-border-color: #E2E8F0;
+                         -fx-border-radius: 8;
+                         -fx-border-width: 1;
+                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 8, 0, 0, 2);
+                         -fx-padding: 24 24 24 24;">
+
+                <Label fx:id="missionTitle" text="Planifier une mission"
+                       style="-fx-font-size: 15px; -fx-font-weight: bold;
+                              -fx-text-fill: #1A2340;
+                              -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+
+                <Separator style="-fx-background-color: #E2E8F0;"/>
+
+                <VBox spacing="5">
+                    <Label text="Demande validée"
+                           style="-fx-font-size: 12px; -fx-font-weight: bold;
+                                  -fx-text-fill: #374151;
+                                  -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                    <ComboBox fx:id="requestCombo" maxWidth="Infinity"
+                              style="-fx-background-color: #F8FAFC;
+                                     -fx-border-color: #CBD5E1;
+                                     -fx-border-radius: 6; -fx-background-radius: 6;
+                                     -fx-border-width: 1.5;
+                                     -fx-font-size: 13px;
+                                     -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                </VBox>
+
+                <VBox spacing="5">
+                    <Label text="Véhicule"
+                           style="-fx-font-size: 12px; -fx-font-weight: bold;
+                                  -fx-text-fill: #374151;
+                                  -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                    <ComboBox fx:id="vehicleCombo" maxWidth="Infinity"
+                              style="-fx-background-color: #F8FAFC;
+                                     -fx-border-color: #CBD5E1;
+                                     -fx-border-radius: 6; -fx-background-radius: 6;
+                                     -fx-border-width: 1.5;
+                                     -fx-font-size: 13px;
+                                     -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                </VBox>
+
+                <VBox spacing="5">
+                    <Label text="Chauffeur"
+                           style="-fx-font-size: 12px; -fx-font-weight: bold;
+                                  -fx-text-fill: #374151;
+                                  -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                    <ComboBox fx:id="driverCombo" maxWidth="Infinity"
+                              style="-fx-background-color: #F8FAFC;
+                                     -fx-border-color: #CBD5E1;
+                                     -fx-border-radius: 6; -fx-background-radius: 6;
+                                     -fx-border-width: 1.5;
+                                     -fx-font-size: 13px;
+                                     -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                </VBox>
+
+                <VBox spacing="5">
+                    <Label text="Date et heure de début"
+                           style="-fx-font-size: 12px; -fx-font-weight: bold;
+                                  -fx-text-fill: #374151;
+                                  -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                    <HBox spacing="8">
+                        <DatePicker fx:id="startDatePicker" HBox.hgrow="ALWAYS"
+                                    style="-fx-background-color: #F8FAFC;
+                                           -fx-border-color: #CBD5E1;
+                                           -fx-border-radius: 6; -fx-background-radius: 6;
+                                           -fx-border-width: 1.5;
+                                           -fx-font-size: 13px;
+                                           -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                        <TextField fx:id="startTimeField" promptText="HH:MM" prefWidth="80"
+                                   style="-fx-background-color: #F8FAFC;
+                                          -fx-border-color: #CBD5E1;
+                                          -fx-border-radius: 6; -fx-background-radius: 6;
+                                          -fx-border-width: 1.5;
+                                          -fx-padding: 9 10 9 10;
+                                          -fx-font-size: 13px;
+                                          -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="5">
+                    <Label text="Date et heure de fin"
+                           style="-fx-font-size: 12px; -fx-font-weight: bold;
+                                  -fx-text-fill: #374151;
+                                  -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                    <HBox spacing="8">
+                        <DatePicker fx:id="endDatePicker" HBox.hgrow="ALWAYS"
+                                    style="-fx-background-color: #F8FAFC;
+                                           -fx-border-color: #CBD5E1;
+                                           -fx-border-radius: 6; -fx-background-radius: 6;
+                                           -fx-border-width: 1.5;
+                                           -fx-font-size: 13px;
+                                           -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                        <TextField fx:id="endTimeField" promptText="HH:MM" prefWidth="80"
+                                   style="-fx-background-color: #F8FAFC;
+                                          -fx-border-color: #CBD5E1;
+                                          -fx-border-radius: 6; -fx-background-radius: 6;
+                                          -fx-border-width: 1.5;
+                                          -fx-padding: 9 10 9 10;
+                                          -fx-font-size: 13px;
+                                          -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+                    </HBox>
+                </VBox>
+
+                <Button text="Confirmer la planification" fx:id="missionSave" onAction="#handlePlan" maxWidth="Infinity" styleClass="action-primary"/>
+
+                <HBox spacing="8">
+                            <Button text="Modifier" onAction="#editMission"/>
+                            <Button text="Supprimer" onAction="#deleteMission" styleClass="danger-action"/>
+                        </HBox>
+                        <Button text="Exporter Excel" onAction="#exportMissions"/>
+            <Label fx:id="errorLabel" wrapText="true" visible="false"
+                       style="-fx-text-fill: #DC2626;
+                              -fx-font-size: 12px;
+                              -fx-background-color: #FEF2F2;
+                              -fx-background-radius: 5;
+                              -fx-border-color: #FECACA;
+                              -fx-border-radius: 5;
+                              -fx-border-width: 1;
+                              -fx-padding: 7 12 7 12;
+                              -fx-font-family: 'Segoe UI', Arial, sans-serif;"/>
+            </VBox>
+        </VBox>
+    </SplitPane>
+</VBox>

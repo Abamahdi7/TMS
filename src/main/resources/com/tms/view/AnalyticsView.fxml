@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.tms.controller.AnalyticsController"
+      spacing="16" style="-fx-background-color: #F0F4F8; -fx-padding: 20;">
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="Analyses et rapports"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1A2340;"/>
+            <Label text="Indicateurs actualisés depuis les données du système"
+                   style="-fx-font-size: 13px; -fx-text-fill: #64748B;"/>
+        </VBox>
+        <Button text="Actualiser" onAction="#refreshData"
+                style="-fx-background-color: #FFFFFF; -fx-border-color: #CBD5E1; -fx-border-radius: 5; -fx-background-radius: 5; -fx-padding: 9 14;"/>
+        <Button text="Exporter le tableau de bord Excel" onAction="#exportExcel" styleClass="action-primary"/>
+        <Button text="CSV brut" onAction="#exportReport"/>
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="Période du rapport"/>
+        <Label text="Du"/>
+        <DatePicker fx:id="periodFrom" maxWidth="145" editable="false" accessibleText="Début de période"/>
+        <Label text="Au"/>
+        <DatePicker fx:id="periodThrough" maxWidth="145" editable="false" accessibleText="Fin de période"/>
+    </HBox>
+    <HBox spacing="12">
+        <VBox spacing="6" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 16;">
+            <Label text="Demandes au total" style="-fx-text-fill: #64748B; -fx-font-size: 12px;"/>
+            <Label fx:id="totalRequestsLabel" text="—" style="-fx-text-fill: #1A2340; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+        </VBox>
+        <VBox spacing="6" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 16;">
+            <Label text="Demandes validées" style="-fx-text-fill: #64748B; -fx-font-size: 12px;"/>
+            <Label fx:id="validatedRequestsLabel" text="—" style="-fx-text-fill: #1A2340; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+        </VBox>
+        <VBox spacing="6" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 16;">
+            <Label text="Paiements confirmés (MAD)" style="-fx-text-fill: #64748B; -fx-font-size: 12px;"/>
+            <Label fx:id="confirmedRevenueLabel" text="—" style="-fx-text-fill: #1A2340; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="12" VBox.vgrow="ALWAYS">
+        <VBox spacing="8" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS"
+              style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 12;">
+            <Label text="Demandes par état" style="-fx-font-weight: bold; -fx-text-fill: #374151;"/>
+            <BarChart fx:id="stateChart" animated="false" VBox.vgrow="ALWAYS">
+                <xAxis><CategoryAxis label="État"/></xAxis>
+                <yAxis><NumberAxis label="Nombre de demandes" forceZeroInRange="true"/></yAxis>
+            </BarChart>
+        </VBox>
+        <VBox spacing="8" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS"
+              style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 12;">
+            <Label text="Évolution mensuelle" style="-fx-font-weight: bold; -fx-text-fill: #374151;"/>
+            <LineChart fx:id="monthlyChart" animated="false" VBox.vgrow="ALWAYS">
+                <xAxis><CategoryAxis label="Mois"/></xAxis>
+                <yAxis><NumberAxis label="Demandes créées" forceZeroInRange="true"/></yAxis>
+            </LineChart>
+        </VBox>
+    </HBox>
+    <Label fx:id="cashSummary" styleClass="report-summary"/>
+    <Label fx:id="statusLabel" text="" style="-fx-text-fill: #64748B; -fx-font-size: 12px;"/>
+</VBox>
