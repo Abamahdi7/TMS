@@ -12,6 +12,7 @@
     <img src="https://img.shields.io/badge/MySQL-8.4-152447" alt="MySQL 8.4 deployment">
     <img src="https://img.shields.io/badge/Windows-x64-0844C6" alt="Windows x64 installer">
   </p>
+  <p><a href="https://abamahdi7.github.io/TMS-Official/">Website</a> · <a href="https://abamahdi7.github.io/TMS-Official/offer/">Offre spéciale — 6 mois offerts</a></p>
   <p><a href="https://github.com/Abamahdi7/TMS/releases/tag/v1.8.1">Download</a> · <a href="#getting-started">Getting started</a> · <a href="#screenshots">Screenshots</a> · <a href="#architecture">Architecture</a> ·</p>
 </div>
 
